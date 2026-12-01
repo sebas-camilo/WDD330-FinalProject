@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+        name="description"
+        content="TaskSlayer is a gamified daily quest tracker where completing easy, medium, or hard tasks deals level-scaled damage to D&D monsters and levels up your hero to Level 20." />
+    <title>TaskSlayer - Gamified Quest &amp; Monster Battle Tracker</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div>
+                <p class="eyebrow">Level 1-20 Quest RPG</p>
+                <h1>TaskSlayer</h1>
+            </div>
+
+            <section class="hero-panel" aria-label="Hero level and XP status">
+                <div id="hero-summary" class="hero-summary"></div>
+                <div
+                    id="xp-progress-track"
+                    class="progress-track xp-track"
+                    role="progressbar"
+                    aria-label="Hero XP progress to next level"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                >
+                    <div id="xp-bar-fill" class="progress-fill xp-fill"></div>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <section class="card boss-panel" aria-labelledby="boss-heading">
+            <div class="panel-header">
+                <h2 id="boss-heading">Active Monster</h2>
+                <div class="boss-actions">
+                    <button
+                        type="button"
+                        id="toggle-stats-button"
+                        class="btn btn-secondary"
+                        aria-expanded="true"
+                    >
+                        Toggle Lore &amp; Stats
+                    </button>
+                    <button
+                        type="button"
+                        id="spawn-boss-btn"
+                        class="btn btn-secondary"
+                    >
+                        New Monster
+                    </button>
+                </div>
+            </div>
+
+            <div id="boss-container" class="boss-container" aria-live="polite"></div>
+        </section>
+
+        <section class="card quest-panel" aria-labelledby="quests-heading">
+        <h2 id="quests-heading">Daily Quests</h2>
+
+        <form id="quest-form" class="quest-form">
+          <div class="field">
+            <label for="quest-title">Quest Title</label>
+            <input
+              id="quest-title"
+              name="title"
+              type="text"
+              placeholder="Complete SQL assignment or workout session"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="quest-difficulty">Difficulty Tier</label>
+            <select id="quest-difficulty" name="difficulty">
+              <option value="easy">Easy (15 Base DMG / 25 XP)</option>
+              <option value="medium" selected>Medium (30 Base DMG / 50 XP)</option>
+              <option value="hard">Hard (55 Base DMG / 100 XP)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Add Quest</button>
+        </form>
+
+        <div class="quest-toolbar">
+          <div class="field">
+            <label for="quest-filter">Filter by Difficulty</label>
+            <select id="quest-filter" name="filter">
+              <option value="all">All Difficulties</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quest-search">Search Quests</label>
+            <input
+              id="quest-search"
+              name="search"
+              type="search"
+              placeholder="Filter by keyword..."
+            />
+          </div>
+        </div>
+
+        <div id="quest-list" class="quest-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          Monster attributes from D&amp;D 5e API &amp; avatars from DiceBear.
+        </p>
+        <button type="button" id="reset-progress-btn" class="btn btn-ghost">
+          Reset Save
+        </button>
+      </div>
+    </footer>
+</body>
+</html>

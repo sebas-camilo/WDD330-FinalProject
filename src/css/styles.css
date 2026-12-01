@@ -1,0 +1,357 @@
+:root {
+  --bg-page: #0e141d;
+  --bg-card: #172130;
+  --bg-card-alt: #202d40;
+  --text-main: #f4f7fb;
+  --text-muted: #b7c6d9;
+  --border-line: #2d3f59;
+  --accent-red: #e0533c;
+  --accent-red-hover: #c5402a;
+  --accent-slate: #334663;
+  --accent-slate-hover: #41587a;
+  --xp-blue: #4ea8de;
+  --hp-full: #2ea043;
+  --hp-mid: #d29922;
+  --hp-low: #da3633;
+  --focus-gold: #ffd166;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-gold);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(1140px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-line);
+  padding-block: 1.25rem;
+}
+
+.header-inner,
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.hero-panel {
+  flex: 1 1 300px;
+  max-width: 440px;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-block: 2rem;
+}
+
+@media (min-width: 860px) {
+  .main-grid {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.boss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-line);
+  padding-block: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.quest-form {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.quest-toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 560px) {
+  .quest-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-card-alt);
+  color: var(--text-main);
+  font: inherit;
+}
+
+.btn {
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--accent-red);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-red-hover);
+}
+
+.btn-secondary {
+  background-color: var(--accent-slate);
+  color: var(--text-main);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-slate-hover);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: var(--border-line);
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  color: var(--text-main);
+  border-color: var(--text-muted);
+}
+
+.progress-track {
+  width: 100%;
+  height: 18px;
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.xp-fill {
+  width: 0%;
+  background-color: var(--xp-blue);
+}
+
+.hp-fill {
+  background-color: var(--hp-full);
+}
+
+.hp-fill[data-hp-state="mid"] {
+  background-color: var(--hp-mid);
+}
+
+.hp-fill[data-hp-state="low"] {
+  background-color: var(--hp-low);
+}
+
+.monster-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-block: 1rem;
+}
+
+.stat-pill {
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.88rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--xp-blue);
+}
+
+.quest-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quest-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  border-radius: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.quest-item:hover {
+  transform: translateX(3px);
+  border-color: var(--accent-slate-hover);
+}
+
+.quest-item.is-completed {
+  opacity: 0.65;
+}
+
+@keyframes boss-hit {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-9px) rotate(-1.5deg);
+  }
+  40% {
+    transform: translateX(9px) rotate(1.5deg);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes boss-defeated {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes level-up-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(78, 168, 222, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(78, 168, 222, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(78, 168, 222, 0);
+  }
+}
+
+.anim-boss-hit {
+  animation: boss-hit 0.4s ease;
+}
+
+.anim-boss-defeated {
+  animation: boss-defeated 0.65s ease forwards;
+}
+
+.anim-level-up {
+  animation: level-up-pulse 0.85s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill,
+  .btn,
+  .stat-pill,
+  .quest-item,
+  .anim-boss-hit,
+  .anim-boss-defeated,
+  .anim-level-up {
+    animation: none !important;
+    transition: none !important;
+  }
+}
