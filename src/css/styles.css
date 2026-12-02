@@ -1,3 +1,5 @@
+/* CSS Variables and Global Styles */
+
 :root {
   --bg-page: #0e141d;
   --bg-card: #172130;
@@ -119,6 +121,8 @@ p {
   color: var(--text-muted);
   font-size: 0.9rem;
 }
+
+/* Form and Quest Styles */
 
 .quest-form {
   display: grid;
@@ -286,6 +290,8 @@ select {
   opacity: 0.65;
 }
 
+/* Animations */
+
 @keyframes boss-hit {
   0%, 100% {
     transform: translateX(0);
@@ -354,4 +360,72 @@ select {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Monster Card & Quest Item Details */
+
+.boss-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.boss-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-card-alt);
+  flex-shrink: 0;
+}
+
+.boss-hp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.hp-scrubber {
+  width: 100%;
+  margin-top: 0.5rem;
+  accent-color: var(--accent-red);
+  cursor: pointer;
+}
+
+.boss-details.is-hidden {
+  display: none;
+}
+
+.boss-actions-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.quest-main {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.quest-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.quest-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
 }
