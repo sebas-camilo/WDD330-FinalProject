@@ -1,4 +1,4 @@
-const DND_API_BASE = 'https://api.dnd5eapi.co/api';
+const DND_API_BASE = 'https://www.dnd5eapi.co/api';
 const DICEBEAR_BASE = 'https://api.dicebear.com/9.x';
 
 /**
@@ -38,7 +38,7 @@ function parseArmorClass(armorClassField) {
 
 export class ApiClient {
     constructor() {
-        this.monsterIndexCard = null;
+        this.monsterIndexCache = null;
     }
 
     /**
@@ -104,11 +104,51 @@ export class ApiClient {
             alignment: raw.alignment || 'Unaligned',
             armorClass: parseArmorClass(raw.armor_class),
             hitPoints: maxHp,
+            currentHp: maxHp,
             challengeRating: Number(raw.challenge_rating ?? 1),
             xpValue: Number(raw.xp) || 100,
-            imageUrl: artworkUrl,
+            image: artworkUrl,
             actions
         };
+    }
+
+    /**
+     * Fetches a random monster whose challenge rating matches the player's level.
+     * @param {number} playerLevel
+     * @param {string} excludedMonsterIndex
+     * @returns {Promise<object>}
+     */
+    async fetchMonsterForLevel(playerLevel, excludedMonsterIndex) {
+        const { minCr, maxCr } = getCrBandForLevel(playerLevel);
+        const monsterIndex = await this.fetchMonsterIndex();
+        const availableMonsters = monsterIndex.filter(
+            (monster) => monster.index !== excludedMonsterIndex
+        );
+        const candidates = this.pickRandomSample(availableMonsters, 24);
+
+        if (candidates.length === 0) {
+            throw new Error('The D&D API returned no other monsters to choose from.');
+        }
+
+        const results = await Promise.allSettled(
+            candidates.map(({ index }) => this.fetchMonsterByIndex(index))
+        );
+        const monsters = results
+            .filter((result) => result.status === 'fulfilled')
+            .map((result) => result.value);
+        const matchingMonsters = monsters.filter(
+            (monster) => monster.challengeRating >= minCr && monster.challengeRating <= maxCr
+        );
+
+        if (matchingMonsters.length === 0) {
+            const failedRequest = results.find((result) => result.status === 'rejected');
+            if (monsters.length === 0 && failedRequest) {
+                throw failedRequest.reason;
+            }
+            throw new Error(`The D&D API returned no monsters in challenge rating range ${minCr}-${maxCr}.`);
+        }
+
+        return matchingMonsters[Math.floor(Math.random() * matchingMonsters.length)];
     }
 
     /**
@@ -126,29 +166,4 @@ export class ApiClient {
         return copy.slice(0, Math.min(count, copy.length));
     }
 
-    /**
-     * Offline/fallback monster with 8+ attributes so gameplay never stalls.
-     * @param {number} playerLevel
-     * @returns {object}
-     */
-    createFallbackMonster(playerLevel) {
-        const hp = 45 + (Math.max(1, playerLevel) - 1) * 15;
-        return {
-            index: 'fallback-monster',
-            name: 'Goblin Raider',
-            size: 'Small',
-            type: 'Humanoid',
-            alignment: 'Chaotic Evil',
-            armorClass: 15,
-            hitPoints: hp,
-            currentHp: hp,
-            challengeRating: Math.min(20, Math.max(0.25, Number((playerLevel * 0.5).toFixed(2)))),
-            xpValue: 150,
-            image: this.getAvatarUrl('goblin-raider', 'bottts-neutral'),
-            actions: [
-                { name: 'Scimitar Slash', desc: 'A quick slash with a scimitar.' },
-                { name: 'Shortbow Shot', desc: 'Fires a shortbow at a distant target.' },
-            ]
-        };
-    }
 }

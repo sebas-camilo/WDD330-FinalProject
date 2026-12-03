@@ -429,3 +429,39 @@ select {
   gap: 0.4rem;
   flex-shrink: 0;
 }
+
+/* Hero Summary & Monster Card Typography */
+
+.hero-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.hero-meta-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.boss-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.boss-hp-label {
+  display: block;
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
