@@ -94,7 +94,7 @@ export class ApiClient {
         
         const artworkUrl = raw.image
         ? `${DND_API_BASE.replace('/api', '')}${raw.image}`
-        : this.getAvatarUrl(raw.index || raw.name, 'botts-neutral');
+        : this.getAvatarUrl(raw.index || raw.name, 'bottts-neutral');
 
         return {
             index: raw.index,

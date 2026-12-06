@@ -174,8 +174,81 @@ export class BattleRenderer {
         
     }
 
+    renderQuestList(quests, onCompleteQuest, onDeleteQuest) {
+        const listEl = document.getElementById('quest-list');
+        if (!listEl) {
+            return;
+        }
+
+        this.onCompleteQuest = onCompleteQuest;
+        this.onDeleteQuest = onDeleteQuest;
+
+        if (!this.hasBoundQuestListEvents) {
+            listEl.addEventListener('click', (event) => {
+                const button = event.target.closest('button[data-action]');
+                if (!button) {
+                    return;
+                }
+                const questId = button.dataset.id;
+                if (!questId) {
+                    return;
+                }
+                if (button.dataset.action === 'complete' && typeof this.onCompleteQuest === 'function') {
+                    this.onCompleteQuest(questId);
+                } else if (button.dataset.action === 'delete' && typeof this.onDeleteQuest === 'function') {
+                    this.onDeleteQuest(questId);
+                }
+            });
+            this.hasBoundQuestListEvents = true;
+        }
+
+        if (!Array.isArray(quests) || quests.length === 0) {
+            listEl.innerHTML = `
+                <p class='boss-subtitle'>No quests found. Create a quest above to begin your hunt.</p>
+            `;
+            return;
+        }
+
+        listEl.innerHTML = quests
+            .map((quest) => {
+                const isCompleted = Boolean(quest.completed);
+                return `
+                    <article
+                        class='quest-item ${isCompleted ? 'is-completed' : ''}'
+                        data-quest-id='${escapeHtml(quest.id)}'
+                    >
+                        <div class='quest-main'>
+                            <span class='quest-badge'>${escapeHtml(quest.difficulty)}</span>
+                            <strong>${escapeHtml(quest.title)}</strong>
+                            <span class='hero-meta-text'>+${Number(quest.xpReward) || 0} XP</span>
+                        </div>
+                        <div class='quest-actions'>
+                            <button
+                                type='button'
+                                class='btn btn-primary quest-completed-btn'
+                                data-action='complete'
+                                data-id='${escapeHtml(quest.id)}'
+                                ${isCompleted ? 'disabled' : ''}
+                            >
+                                ${isCompleted ? 'Slain' : 'Complete'}
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-ghost quest-delete-btn"
+                                data-action="delete"
+                                data-id="${escapeHtml(quest.id)}"
+                            >
+                                Delete
+                            </button>
+                        </div>
+                    </article>
+                `;
+            })
+            .join('');
+    }
+
     /**
-     * Triggers the CSS hit shake animation on the active monster card.
+     * Triggers the CSS animations on the active monster card.
      */
     triggerBossHitAnimation() {
         const card = this.bossContainerEl?.querySelector('.boss-card');
@@ -185,5 +258,25 @@ export class BattleRenderer {
         card.classList.remove('anim-boss-hit');
         void card.offsetWidth;
         card.classList.add('anim-boss-hit');
+    }
+
+    triggerBossDefeatedAnimation() {
+    const card = this.bossContainerEl?.querySelector(".boss-card");
+    if (!card) {
+        return;
+    }
+    card.classList.remove("anim-boss-defeated");
+    void card.offsetWidth;
+    card.classList.add("anim-boss-defeated");
+    }
+
+    triggerLevelUpAnimation() {
+        const heroPanel = document.querySelector(".hero-panel");
+        if (!heroPanel) {
+            return;
+        }
+        heroPanel.classList.remove("anim-level-up");
+        void heroPanel.offsetWidth;
+        heroPanel.classList.add("anim-level-up");
     }
 }

@@ -3,7 +3,7 @@ export const XP_PER_LEVEL = 100;
 export const STORAGE_KEY = 'taskslater_state_v1';
 
 export const DIFICULTY_CONFIG = Object.freeze({
-    easy: { label: 'Easy', baseDamage: 15, xpReward: 10},
+    easy: { label: 'Easy', baseDamage: 15, xpReward: 25},
     medium: { label: 'Medium', baseDamage: 30, xpReward: 50},
     hard: { label: 'Hard', baseDamage: 55, xpReward: 100},
 });
