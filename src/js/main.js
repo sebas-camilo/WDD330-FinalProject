@@ -4,7 +4,6 @@ import { BattleRenderer } from './BattleRenderer.js';
 import {
     STORAGE_KEY,
     calculateLevelProgress,
-    getXpReward,
     readFromLocalStorage,
     writeStorage
 } from './utils.js';
@@ -202,7 +201,6 @@ document.addEventListener("DOMContentLoaded", () => {
             id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
             title,
             difficulty,
-            xpReward: getXpReward(difficulty),
             completed: false
         };
 
@@ -223,26 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
     questSearchInput?.addEventListener("input", (event) => {
         state.searchQuery = event.target.value;
         renderAll();
-    });
-
-    // Interactive HP bar preview
-    const bossContainer = document.getElementById('boss-container');
-    bossContainer?.addEventListener('input', (event) => {
-        if (event.target.id !== 'boss-hp-scrubber' || !state.currentBoss) {
-            return;
-        } 
-        const newHp = Number(event.target.value);
-        const tookDamage = newHp < state.currentBoss.currentHp;
-        state.currentBoss.currentHp = newHp;
-        persistState();
-        renderAll();
-
-        const refreshedSlider = document.getElementById('boss-hp-scrubber');
-        refreshedSlider?.focus();
-
-        if (tookDamage) {
-            renderer.triggerBossHitAnimation();
-        }
     });
 
     //Toggle monster lore & stats visibility

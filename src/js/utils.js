@@ -1,38 +1,41 @@
 export const MAX_LEVEL = 20;
-export const XP_PER_LEVEL = 100;
 export const STORAGE_KEY = 'taskslater_state_v1';
+const XP_THRESHOLDS = [
+    0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000,
+    85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000,
+    305000, 355000,
+];
 
 export const DIFICULTY_CONFIG = Object.freeze({
-    easy: { label: 'Easy', baseDamage: 15, xpReward: 25},
-    medium: { label: 'Medium', baseDamage: 30, xpReward: 50},
-    hard: { label: 'Hard', baseDamage: 55, xpReward: 100},
+    easy: { label: 'Easy', baseDamage: 15},
+    medium: { label: 'Medium', baseDamage: 30},
+    hard: { label: 'Hard', baseDamage: 55},
 });
 
 /**
- * Calculates player level (1-20) and XP progress towards next level.
+ * Calculates player level (1-20) and XP progress using D&D 5e thresholds.
  * @param {number} totalXp 
- * @returns {{ level: number, currentLevelXp: number, xpForNextLevel: number, isMaxLevel: boolean }}
+ * @returns {{ level: number, currentLevelXp: number, xpForNextLevel: number, nextLevelTotalXp: number | null, isMaxLevel: boolean }}
  */
 export function calculateLevelProgress(totalXp) {
     const safeXp = Math.max(0, Number(totalXp) || 0);
-    const rawLEvel = Math.floor(safeXp / XP_PER_LEVEL) + 1;
-    const level = Math.min(MAX_LEVEL, Math.max(1, rawLEvel));
-    const isMaxLevel = level >= MAX_LEVEL;
-
-    if (isMaxLevel) {
-        return {
-            level: MAX_LEVEL,
-            currentLevelXp: XP_PER_LEVEL,
-            xpForNextLevel: XP_PER_LEVEL,
-            isMaxLevel: true,
-        };
+    let level = 1;
+    while (level < MAX_LEVEL && safeXp >= XP_THRESHOLDS[level]) {
+        level += 1;
     }
+
+    const levelStartXp = XP_THRESHOLDS[level - 1];
+    const isMaxLevel = level === MAX_LEVEL;
+    const xpForNextLevel = isMaxLevel
+        ? levelStartXp - XP_THRESHOLDS[level - 2]
+        : XP_THRESHOLDS[level] - levelStartXp;
 
     return {
         level,
-        currentLevelXp: safeXp % XP_PER_LEVEL,
-        xpForNextLevel: XP_PER_LEVEL,
-        isMaxLevel: false,
+        currentLevelXp: isMaxLevel ? xpForNextLevel : safeXp - levelStartXp,
+        xpForNextLevel,
+        nextLevelTotalXp: isMaxLevel ? null : XP_THRESHOLDS[level],
+        isMaxLevel,
     };
 }
 
@@ -48,16 +51,6 @@ export function calculateScaledDamage(difficulty, playerLevel) {
     const clampedLevel = Math.min(MAX_LEVEL, Math.max(1, Number(playerLevel) || 1));
     const levelMultiplier = 1 + (clampedLevel - 1) * 0.1; 
     return Math.max(1, Math.round(config.baseDamage * levelMultiplier));
-}
-
-/**
- * Returns XP reward for completing a quest of the given difficulty.
- * @param {'easy' | 'medium' | 'hard'} difficulty
- * @returns config.xpReward
- */
-export function getXpReward(difficulty) {
-    const config = DIFICULTY_CONFIG[difficulty] || DIFICULTY_CONFIG.medium;
-    return config.xpReward;
 }
 
 /**

@@ -1,7 +1,6 @@
 import {
     calculateLevelProgress,
-    calculateScaledDamage,
-    getXpReward
+    calculateScaledDamage
 } from "./utils.js";
 
 export class BattleEngine {
@@ -10,51 +9,49 @@ export class BattleEngine {
      * Returns an updated snapshot without mutating inputs unexpectedly.
      *
      * @param {{
-     *   quest: { difficulty: string, xpReward?: number },
+     *   quest: { difficulty: string },
      *   totalXp: number,
      *   currentBoss: Object | null
      * }} params
      */
     applyQuestCompletion({ quest, totalXp, currentBoss }) {
-    const previousProgress = calculateLevelProgress(totalXp);
-    const playerLevel = previousProgress.level;
+        const previousProgress = calculateLevelProgress(totalXp);
+        const playerLevel = previousProgress.level;
+        const damageDealt = currentBoss
+            ? calculateScaledDamage(quest?.difficulty, playerLevel)
+            : 0;
 
-    const xpGained = Number(quest?.xpReward) > 0
-        ? Number(quest.xpReward)
-        : getXpReward(quest?.difficulty);
+        const updatedBoss = currentBoss ? { ...currentBoss } : null;
+        let bossDefeated = false;
 
-    const newTotalXp = Math.max(0, Number(totalXp) || 0) + xpGained;
-    const nextProgress = calculateLevelProgress(newTotalXp);
-    const leveledUp = nextProgress.level > previousProgress.level;
+        if (updatedBoss) {
+            const maxHp = Math.max(1, Number(updatedBoss.hitPoints) || 40);
+            const currentHp = Math.min(
+                maxHp,
+                Math.max(0, Number(updatedBoss.currentHp ?? maxHp))
+            );
+            const nextHp = Math.max(0, currentHp - damageDealt);
 
-    const damageDealt = currentBoss
-        ? calculateScaledDamage(quest?.difficulty, playerLevel)
-        : 0;
+            updatedBoss.currentHp = nextHp;
+            bossDefeated = currentHp > 0 && nextHp === 0;
+        }
 
-    const updatedBoss = currentBoss ? { ...currentBoss } : null;
-    let bossDefeated = false;
+        const monsterXp = Number(updatedBoss?.xpValue);
+        const xpGained = bossDefeated && Number.isFinite(monsterXp)
+            ? Math.max(0, monsterXp)
+            : 0;
+        const newTotalXp = Math.max(0, Number(totalXp) || 0) + xpGained;
+        const nextProgress = calculateLevelProgress(newTotalXp);
 
-    if (updatedBoss) {
-        const maxHp = Math.max(1, Number(updatedBoss.hitPoints) || 40);
-        const currentHp = Math.min(
-        maxHp,
-        Math.max(0, Number(updatedBoss.currentHp ?? maxHp))
-        );
-        const nextHp = Math.max(0, currentHp - damageDealt);
-
-        updatedBoss.currentHp = nextHp;
-        bossDefeated = nextHp === 0;
-    }
-
-    return {
-        newTotalXp,
-        xpGained,
-        damageDealt,
-        previousLevel: previousProgress.level,
-        newLevel: nextProgress.level,
-        leveledUp,
-        updatedBoss,
-        bossDefeated
-    };
+        return {
+            newTotalXp,
+            xpGained,
+            damageDealt,
+            previousLevel: previousProgress.level,
+            newLevel: nextProgress.level,
+            leveledUp: nextProgress.level > previousProgress.level,
+            updatedBoss,
+            bossDefeated
+        };
     }
 }

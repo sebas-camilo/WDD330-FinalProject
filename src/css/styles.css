@@ -391,13 +391,6 @@ select {
   font-weight: 600;
 }
 
-.hp-scrubber {
-  width: 100%;
-  margin-top: 0.5rem;
-  accent-color: var(--accent-red);
-  cursor: pointer;
-}
-
 .boss-details.is-hidden {
   display: none;
 }
@@ -456,12 +449,5 @@ select {
 
 .boss-subtitle {
   margin: 0;
-  color: var(--text-muted);
-}
-
-.boss-hp-label {
-  display: block;
-  margin-top: 0.65rem;
-  font-size: 0.82rem;
   color: var(--text-muted);
 }

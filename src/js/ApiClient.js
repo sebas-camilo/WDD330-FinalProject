@@ -95,6 +95,7 @@ export class ApiClient {
         const artworkUrl = raw.image
         ? `${DND_API_BASE.replace('/api', '')}${raw.image}`
         : this.getAvatarUrl(raw.index || raw.name, 'bottts-neutral');
+        const rawXp = Number(raw.xp);
 
         return {
             index: raw.index,
@@ -106,7 +107,7 @@ export class ApiClient {
             hitPoints: maxHp,
             currentHp: maxHp,
             challengeRating: Number(raw.challenge_rating ?? 1),
-            xpValue: Number(raw.xp) || 100,
+            xpValue: Number.isFinite(rawXp) ? Math.max(0, rawXp) : 0,
             image: artworkUrl,
             actions
         };

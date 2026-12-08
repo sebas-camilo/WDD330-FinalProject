@@ -17,12 +17,12 @@ export class BattleRenderer {
             return;
         }
 
-        const { level, currentLevelXp, xpForNextLevel, isMaxLevel } = 
+        const { level, currentLevelXp, xpForNextLevel, nextLevelTotalXp, isMaxLevel } =
             calculateLevelProgress(heroState.totalXp);
         const percent = Math.min(100, Math.round((currentLevelXp / xpForNextLevel) * 100));
         const xpLabel = isMaxLevel
         ? 'MAX LEVEL (20)'
-        : `${currentLevelXp} / ${xpForNextLevel} XP`;
+        : `${Math.max(0, Number(heroState.totalXp) || 0)} / ${nextLevelTotalXp} XP to level ${level + 1}`;
 
         this.heroSummaryEl.innerHTML = `
             <div class='hero-summary-row'>
@@ -141,17 +141,6 @@ export class BattleRenderer {
                         ></div>
                     </div>
 
-                    <label for="boss-hp-scrubber" class="boss-hp-label">
-                        Interactive HP Bar Preview (Drag to test damage states)
-                    </label>
-                    <input
-                        id="boss-hp-scrubber"
-                        class="hp-scrubber"
-                        type="range"
-                        min="0"
-                        max="${maxHp}"
-                        value="${currentHp}"
-                    />
                 </div>
 
                 <div class="boss-details ${showDetails ? "" : "is-hidden"}" id="boss-details-panel">
@@ -220,7 +209,6 @@ export class BattleRenderer {
                         <div class='quest-main'>
                             <span class='quest-badge'>${escapeHtml(quest.difficulty)}</span>
                             <strong>${escapeHtml(quest.title)}</strong>
-                            <span class='hero-meta-text'>+${Number(quest.xpReward) || 0} XP</span>
                         </div>
                         <div class='quest-actions'>
                             <button
