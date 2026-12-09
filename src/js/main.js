@@ -176,6 +176,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const questDifficultySelect = document.getElementById("quest-difficulty");
     const questFilterSelect = document.getElementById("quest-filter");
     const questSearchInput = document.getElementById("quest-search");
+    const instructionsButton = document.getElementById("open-instructions-button");
+    const instructionsDialog = document.getElementById("instructions-dialog");
+
+    instructionsButton?.addEventListener("click", () => {
+        instructionsDialog?.showModal();
+    });
 
     if (questFilterSelect) {
         questFilterSelect.value = state.difficultyFilter || "all";

@@ -18,6 +18,16 @@
                 <h1>TaskSlayer</h1>
             </div>
 
+            <button
+                type="button"
+                id="open-instructions-button"
+                class="btn btn-secondary"
+                aria-haspopup="dialog"
+                aria-controls="instructions-dialog"
+            >
+                Instructions
+            </button>
+
             <section class="hero-panel" aria-label="Hero level and XP status">
                 <div id="hero-summary" class="hero-summary"></div>
                 <div
@@ -34,6 +44,31 @@
             </section>
         </div>
     </header>
+
+    <dialog
+        id="instructions-dialog"
+        class="instructions-dialog"
+        aria-labelledby="instructions-heading"
+    >
+        <div class="instructions-dialog-header">
+            <h2 id="instructions-heading">How to play</h2>
+            <form method="dialog">
+                <button type="submit" class="btn btn-secondary">Close</button>
+            </form>
+        </div>
+        <p>Turn your daily tasks into monster battles:</p>
+        <ol>
+            <li>Add a quest with a title and choose its difficulty.</li>
+            <li>Use the difficulty filter or search box to find quests.</li>
+            <li>
+                Complete a quest to damage the monster. Harder quests deal more
+                base damage, and your hero's level increases damage. Defeat
+                monsters to earn XP and level up.
+            </li>
+            <li>Use <strong>Toggle Lore &amp; Stats</strong> to show or hide monster details, or choose <strong>New Monster</strong> to summon another.</li>
+            <li><strong>Reset Save</strong> clears your quests and hero progress.</li>
+        </ol>
+    </dialog>
 
     <main class="container main-grid">
         <section class="card boss-panel" aria-labelledby="boss-heading">
